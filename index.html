@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Action-aligned visual conditioning and event-driven execution for multi-view robot manipulation.">
+  <title>Action-Aligned Visual Conditioning and Feedback for Multi-View Manipulation</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <nav class="container nav" aria-label="Project navigation">
+      <a class="brand" href="#top">Action-Aligned Manipulation</a>
+      <div class="nav-links">
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#real-world">Real world</a>
+      </div>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>Action-Aligned Visual Conditioning and Feedback for Multi-View Manipulation</h1>
+          <p>Predicted robot motion guides where the policy reads visual evidence and when it refreshes its observations.</p>
+          <div class="hero-links">
+            <a class="button primary" href="#method">Explore the method</a>
+            <a class="button secondary" href="#results">View results</a>
+          </div>
+        </div>
+        <figure class="hero-image">
+          <img src="assets/kuavo-parcel.webp" width="1200" height="900"
+               alt="A KUAVO humanoid reorients a yellow parcel with both hands.">
+          <figcaption>KUAVO humanoid · Parcel sorting</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="container abstract" aria-labelledby="abstract-title">
+      <h2 id="abstract-title">Abstract</h2>
+      <p>Reliable manipulation requires visual evidence about the next motion and renewed observations after the robot acts. Our framework uses intermediate action estimates to retrieve spatially relevant features from three camera views during flow matching. During execution, predicted gripper-state transitions determine when the policy should observe again. Across six RoboTwin 2.0 tasks, the full framework achieves 72.33% average success compared with 54.67% for the original π<sub>0.5</sub> policy. Real-world evaluations cover parcel sorting and small-part loading with two policy backbones.</p>
+    </section>
+
+    <section class="container section" id="method">
+      <div class="section-head">
+        <h2>Method</h2>
+        <p>Trajectory-guided visual conditioning and event-driven execution operate within the same closed loop.</p>
+      </div>
+      <figure class="diagram">
+        <a href="assets/framework.webp">
+          <img src="assets/framework.webp" width="4500" height="2250" loading="lazy"
+               alt="Architecture from three camera observations, robot state and instructions to trajectory-guided flow refinement and event-driven action execution.">
+        </a>
+        <figcaption>Candidate trajectories guide spatial sampling during action generation. Predicted gripper events guide the next observation boundary.</figcaption>
+      </figure>
+      <div class="method-details">
+        <div>
+          <h3>Trajectory-guided visual conditioning</h3>
+          <p>Intermediate flow estimates define candidate end-effector trajectories. The policy projects reference points into the three camera views, retrieves local features and uses them to refine action tokens at the corresponding positions in the chunk.</p>
+        </div>
+        <div>
+          <h3>Event-driven execution</h3>
+          <p>Sustained predicted gripper-state transitions determine when to request another observation. In the absence of an eligible event, the scheduler uses motion-based timing. The robot executes the selected prefix and then replans.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="results-section" id="results">
+      <div class="container section">
+        <div class="section-head">
+          <h2>Simulation results</h2>
+          <p>RoboTwin 2.0 · Six tasks · 50 matched trials per task and configuration</p>
+        </div>
+        <div class="metrics" aria-label="Average simulation success rates">
+          <div><strong>54.67%</strong><span>π<sub>0.5</sub></span></div>
+          <div><strong>67.00%</strong><span>π<sub>0.5</sub> + PACE</span></div>
+          <div><strong>72.33%</strong><span>Full framework</span></div>
+        </div>
+        <div class="table-scroll" role="region" aria-label="Simulation success rates" tabindex="0">
+          <table>
+            <caption>Task success rates (%) under the matched simulation protocol</caption>
+            <thead><tr>
+              <th scope="col">Task</th><th scope="col">π<sub>0.5</sub></th>
+              <th scope="col">π<sub>0.5</sub> + PACE</th><th scope="col">Full framework</th>
+            </tr></thead>
+            <tbody>
+              <tr><th scope="row">Handover Block</th><td>54</td><td>80</td><td>84</td></tr>
+              <tr><th scope="row">Hanging Mug</th><td>20</td><td>34</td><td>38</td></tr>
+              <tr><th scope="row">Lift Pot</th><td>92</td><td>88</td><td>94</td></tr>
+              <tr><th scope="row">Move Can Pot</th><td>90</td><td>90</td><td>92</td></tr>
+              <tr><th scope="row">Place A2B Left</th><td>40</td><td>52</td><td>56</td></tr>
+              <tr><th scope="row">Stack Blocks Three</th><td>32</td><td>58</td><td>70</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="diagnostic">
+          <div>
+            <h3>When to re-observe</h3>
+            <p>For the same predicted mug-hanging chunk, the motion-based scheduler selects 23 steps. The event-driven scheduler selects 35 steps, allowing the sustained opening and subsequent commands to execute before the next observation.</p>
+            <p>In the separate six-task execution diagnostic with a shared trajectory-guided policy, mean queries per episode decrease from 16.91 under PACE to 13.58 with event-driven execution.</p>
+            <a class="text-link" href="assets/execution-analysis.pdf">Open the vector figure (PDF)</a>
+          </div>
+          <figure class="chart">
+            <img src="assets/execution-analysis.png" loading="lazy"
+                 alt="Gripper commands and replanning boundaries for one chunk, plus execution horizon distributions for PACE and event-driven execution.">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section" id="real-world">
+      <div class="section-head">
+        <h2>Real-world manipulation</h2>
+        <p>Parcel sorting and small-part loading on the KUAVO humanoid.</p>
+      </div>
+      <figure class="sequences">
+        <a href="assets/real-world-sequences.webp">
+          <img src="assets/real-world-sequences.webp" loading="lazy"
+               alt="Six frontal photographs showing parcel grasping and reorientation, followed by reaching for, grasping and lifting a metal ring.">
+        </a>
+        <figcaption>Top row shows the parcel grasp and label-up reorientation. Bottom row shows the metal ring grasp and lift. Photographic backgrounds were digitally simplified.</figcaption>
+      </figure>
+      <div class="table-scroll" role="region" aria-label="Real-world success rates" tabindex="0">
+        <table>
+          <caption>Task success rates (%) on the KUAVO humanoid</caption>
+          <thead><tr>
+            <th scope="col">Policy</th><th scope="col">Parcel sorting</th>
+            <th scope="col">Small-part loading</th><th scope="col">Mean</th>
+          </tr></thead>
+          <tbody>
+            <tr><th scope="row">π<sub>0.5</sub></th><td>78</td><td>74</td><td>76.00</td></tr>
+            <tr><th scope="row">π<sub>0.5</sub> + Ours</th><td>84</td><td>86</td><td>85.00</td></tr>
+            <tr><th scope="row">KUAVO-VLA</th><td>80</td><td>76</td><td>78.00</td></tr>
+            <tr><th scope="row">KUAVO-VLA + Ours</th><td>86</td><td>88</td><td>87.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container"><a href="#top">Back to top</a></div>
+  </footer>
+</body>
+</html>

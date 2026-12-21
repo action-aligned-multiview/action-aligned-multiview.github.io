@@ -4,40 +4,78 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Action-aligned visual conditioning and event-driven execution for multi-view robot manipulation.">
+  <link rel="canonical" href="https://action-aligned-multiview.github.io/">
   <title>Action-Aligned Visual Conditioning and Feedback for Multi-View Manipulation</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="top">
     <nav class="container nav" aria-label="Project navigation">
-      <a class="brand" href="#top">Action-Aligned Manipulation</a>
+      <a class="brand" href="#top">Action-aligned manipulation</a>
       <div class="nav-links">
+        <a href="#demos">Videos</a>
+        <a href="#abstract">Abstract</a>
         <a href="#method">Method</a>
         <a href="#results">Results</a>
-        <a href="#real-world">Real world</a>
       </div>
     </nav>
   </header>
   <main id="top">
     <section class="hero">
-      <div class="container hero-grid">
+      <div class="container">
         <div class="hero-copy">
-          <h1>Action-Aligned Visual Conditioning and Feedback for Multi-View Manipulation</h1>
-          <p>Predicted robot motion guides where the policy reads visual evidence and when it refreshes its observations.</p>
+          <h1><span class="keep-together">Action-Aligned</span> Visual Conditioning and Feedback for <span class="keep-together">Multi-View</span> Manipulation</h1>
+          <p>Predicted motion guides where a robot looks during action generation and when it observes again during execution.</p>
           <div class="hero-links">
-            <a class="button primary" href="#method">Explore the method</a>
-            <a class="button secondary" href="#results">View results</a>
+            <a class="button primary" href="#demos">Watch robot demonstrations</a>
+            <a class="button secondary" href="#results">View experiment results</a>
           </div>
         </div>
-        <figure class="hero-image">
-          <img src="assets/kuavo-parcel.webp" width="1200" height="900"
-               alt="A KUAVO humanoid reorients a yellow parcel with both hands.">
-          <figcaption>KUAVO humanoid · Parcel sorting</figcaption>
+      </div>
+    </section>
+
+    <section class="container section demonstrations" id="demos" aria-labelledby="demos-title">
+      <div class="section-head">
+        <h2 id="demos-title">Real-world demonstrations</h2>
+        <p>Two manipulation tasks on the KUAVO humanoid.</p>
+      </div>
+      <div class="demo-grid">
+        <figure class="demo">
+          <div class="video-frame">
+            <video controls playsinline preload="none" poster="assets/videos/parcel-sorting.webp"
+                   aria-labelledby="parcel-title" aria-describedby="parcel-caption">
+              <source src="assets/videos/parcel-sorting.mp4" type="video/mp4">
+              Your browser can open the MP4 using the link below.
+            </video>
+          </div>
+          <figcaption>
+            <div class="demo-heading">
+              <h3 id="parcel-title">Parcel sorting</h3>
+              <a href="assets/videos/parcel-sorting.mp4" aria-label="Open parcel sorting MP4">MP4 · 6:01</a>
+            </div>
+            <p id="parcel-caption">The robot grasps, reorients, and transfers parcels across the sorting station.</p>
+          </figcaption>
+        </figure>
+        <figure class="demo">
+          <div class="video-frame">
+            <video controls playsinline preload="none" poster="assets/videos/small-part-loading.webp"
+                   aria-labelledby="parts-title" aria-describedby="parts-caption">
+              <source src="assets/videos/small-part-loading.mp4" type="video/mp4">
+              Your browser can open the MP4 using the link below.
+            </video>
+          </div>
+          <figcaption>
+            <div class="demo-heading">
+              <h3 id="parts-title">Small-part loading</h3>
+              <a href="assets/videos/small-part-loading.mp4" aria-label="Open small-part loading MP4">MP4 · 9:25</a>
+            </div>
+            <p id="parts-caption">The robot approaches individual metal rings, grasps them, and moves them from the parts tray.</p>
+          </figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="container abstract" aria-labelledby="abstract-title">
+    <section class="container section abstract" id="abstract" aria-labelledby="abstract-title">
       <h2 id="abstract-title">Abstract</h2>
       <p>Reliable manipulation requires visual evidence about the next motion and renewed observations after the robot acts. Our framework uses intermediate action estimates to retrieve spatially relevant features from three camera views during flow matching. During execution, predicted gripper-state transitions determine when the policy should observe again. Across six RoboTwin 2.0 tasks, the full framework achieves 72.33% average success compared with 54.67% for the original π<sub>0.5</sub> policy. Real-world evaluations cover parcel sorting and small-part loading with two policy backbones.</p>
     </section>
@@ -72,11 +110,6 @@
           <h2>Simulation results</h2>
           <p>RoboTwin 2.0 · Six tasks · 50 matched trials per task and configuration</p>
         </div>
-        <div class="metrics" aria-label="Average simulation success rates">
-          <div><strong>54.67%</strong><span>π<sub>0.5</sub></span></div>
-          <div><strong>67.00%</strong><span>π<sub>0.5</sub> + PACE</span></div>
-          <div><strong>72.33%</strong><span>Full framework</span></div>
-        </div>
         <div class="table-scroll" role="region" aria-label="Simulation success rates" tabindex="0">
           <table>
             <caption>Task success rates (%) under the matched simulation protocol</caption>
@@ -92,7 +125,14 @@
               <tr><th scope="row">Place A2B Left</th><td>40</td><td>52</td><td>56</td></tr>
               <tr><th scope="row">Stack Blocks Three</th><td>32</td><td>58</td><td>70</td></tr>
             </tbody>
+            <tfoot>
+              <tr><th scope="row">Mean</th><td>54.67</td><td>67.00</td><td>72.33</td></tr>
+            </tfoot>
           </table>
+        </div>
+        <div class="cross-backbone">
+          <h3>Cross-backbone evaluation</h3>
+          <p>On LingBot-VLA 2.0, success increased from 169 of 300 trials (56.33%) to 203 of 300 trials (67.67%) on the same set of evaluation scenes.</p>
         </div>
         <div class="diagnostic">
           <div>
@@ -111,7 +151,7 @@
 
     <section class="container section" id="real-world">
       <div class="section-head">
-        <h2>Real-world manipulation</h2>
+        <h2>Real-world results</h2>
         <p>Parcel sorting and small-part loading on the KUAVO humanoid.</p>
       </div>
       <figure class="sequences">
@@ -139,7 +179,10 @@
     </section>
   </main>
   <footer class="footer">
-    <div class="container"><a href="#top">Back to top</a></div>
+    <div class="container footer-links">
+      <a href="#top">Back to top</a>
+      <a href="https://github.com/action-aligned-multiview/action-aligned-multiview.github.io">Website source on GitHub</a>
+    </div>
   </footer>
 </body>
 </html>

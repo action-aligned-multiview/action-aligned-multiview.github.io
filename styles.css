@@ -94,7 +94,8 @@ tfoot { background: #e7eef3; font-weight: 700; }
 .diagnostic { display: grid; grid-template-columns: 1fr .85fr; align-items: center; gap: clamp(1.8rem, 5vw, 4rem); margin-top: 2.25rem; }
 .text-link { display: inline-block; color: var(--accent); margin-top: .8rem; text-underline-offset: .17em; }
 .chart { background: #fff; padding: 1rem; border: 1px solid var(--line); border-radius: .5rem; }
-.case-study { background: var(--wash); border: 1px solid var(--line); border-radius: .45rem; padding: clamp(.85rem, 2.5vw, 1.65rem); }
+.case-study { background: var(--wash); border: 1px solid var(--line); border-radius: .45rem; padding: clamp(.85rem, 2.5vw, 1.65rem); scroll-margin-top: 1rem; }
+.case-study + .case-study { margin-top: 1.5rem; }
 .case-study header { margin-bottom: 1rem; }
 .case-study header p, .case-timeline p { color: var(--muted); margin-top: .35rem; }
 .case-study figure { max-width: 54rem; margin-inline: auto; }

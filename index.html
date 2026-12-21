@@ -155,7 +155,7 @@
         <h2 id="simulation-videos-title">Simulation rollouts</h2>
         <p>Selected examples from the scheduling diagnostic. The six task clips each show a successful event-driven rollout.</p>
       </div>
-      <article class="case-study" aria-labelledby="stacking-case-title">
+      <article class="case-study" id="stacking-case-study" aria-labelledby="stacking-case-title">
         <header>
           <h3 id="stacking-case-title">Case study · Three-block stacking</h3>
           <p>PACE and event-driven scheduling use the same policy, initial scene, and instruction.</p>
@@ -188,6 +188,43 @@
             <strong>Step 410 · Outcome</strong>
             <p>The event-driven rollout completes the three-block stack. PACE reaches its evaluation limit without success.</p>
             <button type="button" data-case-time="38" aria-controls="stacking-case" hidden>Play final placement</button>
+          </li>
+        </ol>
+      </article>
+
+      <article class="case-study" id="handover-case-study" aria-labelledby="handover-case-title">
+        <header>
+          <h3 id="handover-case-title">Case study · Block handover</h3>
+          <p>PACE and event-driven scheduling use the same policy, initial scene, and instruction.</p>
+        </header>
+        <figure>
+          <video id="handover-case" controls playsinline preload="none"
+                 poster="assets/simulation/handover-case.webp" width="640" height="274"
+                 aria-labelledby="handover-case-title" aria-describedby="handover-case-caption">
+            <source src="assets/simulation/handover-case.mp4" type="video/mp4">
+            Your browser can open the MP4 using the link below.
+          </video>
+          <figcaption id="handover-case-caption">
+            The videos share a control-step timeline and end at step 238, when the event-driven rollout completes.
+            The PACE rollout continued to its 800-step limit.
+            <a href="assets/simulation/handover-case.mp4">Open the comparison MP4</a>
+          </figcaption>
+        </figure>
+        <ol class="case-timeline">
+          <li>
+            <strong>Step 17 · Shared action chunk</strong>
+            <p>Both schedulers receive the same predicted actions. PACE observes again at step 43, and event-driven execution observes again at step 65.</p>
+            <button type="button" data-case-time="1.7" aria-controls="handover-case" hidden>Play from step 17</button>
+          </li>
+          <li>
+            <strong>Step 215 · Target approach</strong>
+            <p>The event-driven rollout brings the red block to the blue target. The block falls beside the target in the PACE rollout.</p>
+            <button type="button" data-case-time="18.5" aria-controls="handover-case" hidden>Play the handover</button>
+          </li>
+          <li>
+            <strong>Step 238 · Outcome</strong>
+            <p>The event-driven rollout meets the success criterion. PACE leaves the block outside the target and times out.</p>
+            <button type="button" data-case-time="21.5" aria-controls="handover-case" hidden>Play final placement</button>
           </li>
         </ol>
       </article>

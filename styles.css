@@ -94,8 +94,20 @@ tfoot { background: #e7eef3; font-weight: 700; }
 .diagnostic { display: grid; grid-template-columns: 1fr .85fr; align-items: center; gap: clamp(1.8rem, 5vw, 4rem); margin-top: 2.25rem; }
 .text-link { display: inline-block; color: var(--accent); margin-top: .8rem; text-underline-offset: .17em; }
 .chart { background: #fff; padding: 1rem; border: 1px solid var(--line); border-radius: .5rem; }
+.case-tabs:not([hidden]) {
+  display: flex; flex-wrap: wrap; gap: .35rem;
+  width: fit-content; max-width: 100%; margin-bottom: .9rem; padding: .3rem;
+  background: var(--wash); border: 1px solid var(--line); border-radius: .5rem;
+  scroll-margin-top: 1rem;
+}
+.case-tabs button {
+  min-height: 44px; padding: .38rem .8rem; font: inherit; font-weight: 650; font-size: .94rem;
+  color: var(--accent); background: transparent; border: 0; border-radius: .3rem; cursor: pointer;
+}
+.case-tabs button:hover { background: #e7eef4; }
+.case-tabs button[aria-selected="true"] { color: #fff; background: #204763; }
 .case-study { background: var(--wash); border: 1px solid var(--line); border-radius: .45rem; padding: clamp(.85rem, 2.5vw, 1.65rem); scroll-margin-top: 1rem; }
-.case-study + .case-study { margin-top: 1.5rem; }
+.case-study:not([hidden]) + .case-study:not([hidden]) { margin-top: 1.5rem; }
 .case-study header { margin-bottom: 1rem; }
 .case-study header p, .case-timeline p { color: var(--muted); margin-top: .35rem; }
 .case-study figure { max-width: 54rem; margin-inline: auto; }

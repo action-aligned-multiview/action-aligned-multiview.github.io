@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Action-aligned visual conditioning and event-driven execution for multi-view robot manipulation.">
   <title>Action-Aligned Visual Conditioning and Feedback for Multi-View Manipulation</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="case-study.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=case-tabs">
+  <script src="case-study.js?v=case-tabs" defer></script>
 </head>
 <body>
   <header class="top">
@@ -154,6 +154,12 @@
       <div class="section-head">
         <h2 id="simulation-videos-title">Simulation rollouts</h2>
         <p>Selected examples from the scheduling diagnostic. The six task clips each show a successful event-driven rollout.</p>
+      </div>
+      <div class="case-tabs" data-case-tabs role="tablist" aria-label="Simulation case studies" hidden>
+        <button type="button" id="stacking-case-tab" role="tab"
+                aria-selected="true" aria-controls="stacking-case-study">Three-block stacking</button>
+        <button type="button" id="handover-case-tab" role="tab" tabindex="-1"
+                aria-selected="false" aria-controls="handover-case-study">Block handover</button>
       </div>
       <article class="case-study" id="stacking-case-study" aria-labelledby="stacking-case-title">
         <header>

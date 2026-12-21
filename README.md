@@ -1,7 +1,25 @@
-# Action-Aligned Multi-View Manipulation
+# Action-Aligned Visual Conditioning and Feedback for Multi-View Manipulation
 
-Static project page for *Action-Aligned Visual Conditioning and Feedback for Multi-View Manipulation*.
+## Abstract
 
-Run `python3 -m http.server 8765 --bind 127.0.0.1` in this directory for a local preview. The site has no build dependencies.
+Multi-view observations provide complementary visual evidence for robot manipulation. This work uses predicted robot motion to select where to read visual features during action generation and when to acquire new observations during execution. The framework is evaluated on six RoboTwin 2.0 tasks and two real-world manipulation tasks on a KUAVO humanoid.
 
-For GitHub Pages, place these files at the root of a standalone repository and choose **Deploy from a branch**, **main**, **/(root)** under **Settings → Pages**. Asset URLs are relative for compatibility with project sites under a repository path.
+## Method
+
+- **Trajectory-guided visual conditioning.** Intermediate flow estimates define candidate end-effector trajectories. Their projected locations guide local feature sampling across three camera views to refine the action prediction.
+- **Event-driven execution.** Sustained predicted gripper-state transitions guide the choice of execution horizon. The robot executes the selected action prefix before acquiring new observations and replanning.
+
+## Simulation results
+
+Average success across six RoboTwin 2.0 tasks, with 50 matched trials per task and configuration.
+
+| Configuration | Successful trials | Mean success rate |
+| --- | ---: | ---: |
+| π₀.₅ | 164 / 300 | 54.67% |
+| π₀.₅ + PACE | 201 / 300 | 67.00% |
+| Full framework | 217 / 300 | 72.33% |
+
+## Real-world demonstrations
+
+- [Parcel sorting](assets/videos/parcel-sorting.mp4)
+- [Small-part loading](assets/videos/small-part-loading.mp4)

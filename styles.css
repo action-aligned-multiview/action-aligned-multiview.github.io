@@ -96,7 +96,6 @@ tfoot { background: #e7eef3; font-weight: 700; }
 .chart { background: #fff; padding: 1rem; border: 1px solid var(--line); border-radius: .5rem; }
 .sequences { margin-bottom: 1.6rem; }
 .footer { background: var(--wash); color: var(--muted); padding-block: 1rem; }
-.footer-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 1.5rem; }
 
 @media (max-width: 720px) {
   .container { width: calc(100% - 2rem); }

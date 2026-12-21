@@ -6,6 +6,7 @@
   <meta name="description" content="Action-aligned visual conditioning and event-driven execution for multi-view robot manipulation.">
   <title>Action-Aligned Visual Conditioning and Feedback for Multi-View Manipulation</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="case-study.js" defer></script>
 </head>
 <body>
   <header class="top">
@@ -108,6 +109,7 @@
         <div class="section-head">
           <h2>Simulation results</h2>
           <p>RoboTwin 2.0 · Six tasks · 50 matched trials per task and configuration</p>
+          <a class="text-link" href="#simulation-videos">Watch the simulation rollouts</a>
         </div>
         <div class="table-scroll" role="region" aria-label="Simulation success rates" tabindex="0">
           <table>
@@ -145,6 +147,107 @@
                  alt="Gripper commands and replanning boundaries for one chunk, plus execution horizon distributions for PACE and event-driven execution.">
           </figure>
         </div>
+      </div>
+    </section>
+
+    <section class="container section simulation-videos" id="simulation-videos" aria-labelledby="simulation-videos-title">
+      <div class="section-head">
+        <h2 id="simulation-videos-title">Simulation rollouts</h2>
+        <p>Selected examples from the scheduling diagnostic. The six task clips each show a successful event-driven rollout.</p>
+      </div>
+      <article class="case-study" aria-labelledby="stacking-case-title">
+        <header>
+          <h3 id="stacking-case-title">Case study · Three-block stacking</h3>
+          <p>PACE and event-driven scheduling use the same policy, initial scene, and instruction.</p>
+        </header>
+        <figure>
+          <video id="stacking-case" controls playsinline preload="none"
+                 poster="assets/simulation/stacking-case.webp" width="640" height="274"
+                 aria-labelledby="stacking-case-title" aria-describedby="stacking-case-caption">
+            <source src="assets/simulation/stacking-case.mp4" type="video/mp4">
+            Your browser can open the MP4 using the link below.
+          </video>
+          <figcaption id="stacking-case-caption">
+            The videos are aligned by control step and end when the event-driven rollout completes.
+            The PACE rollout continued to the evaluation limit.
+            <a href="assets/simulation/stacking-case.mp4">Open the comparison MP4</a>
+          </figcaption>
+        </figure>
+        <ol class="case-timeline">
+          <li>
+            <strong>Step 21 · Shared action chunk</strong>
+            <p>Both schedulers receive the same predicted actions. Their next observations occur at step 64 for event-driven execution and step 71 for PACE.</p>
+            <button type="button" data-case-time="2.1" aria-controls="stacking-case" hidden>Play from step 21</button>
+          </li>
+          <li>
+            <strong>Step 340 · Base alignment</strong>
+            <p>The red–green base remains aligned in the event-driven rollout. The base blocks are displaced in the PACE rollout.</p>
+            <button type="button" data-case-time="34" aria-controls="stacking-case" hidden>Play from step 340</button>
+          </li>
+          <li>
+            <strong>Step 410 · Outcome</strong>
+            <p>The event-driven rollout completes the three-block stack. PACE reaches its evaluation limit without success.</p>
+            <button type="button" data-case-time="38" aria-controls="stacking-case" hidden>Play final placement</button>
+          </li>
+        </ol>
+      </article>
+
+      <h3 class="gallery-title">Successful rollouts by task</h3>
+      <div class="simulation-gallery">
+        <figure class="demo">
+          <div class="video-frame">
+            <video controls playsinline preload="none" poster="assets/simulation/handover-block.webp"
+                   aria-labelledby="sim-handover">
+              <source src="assets/simulation/handover-block.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><h4 id="sim-handover">Handover Block</h4></figcaption>
+        </figure>
+        <figure class="demo">
+          <div class="video-frame">
+            <video controls playsinline preload="none" poster="assets/simulation/hanging-mug.webp"
+                   aria-labelledby="sim-mug">
+              <source src="assets/simulation/hanging-mug.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><h4 id="sim-mug">Hanging Mug</h4></figcaption>
+        </figure>
+        <figure class="demo">
+          <div class="video-frame">
+            <video controls playsinline preload="none" poster="assets/simulation/lift-pot.webp"
+                   aria-labelledby="sim-lift">
+              <source src="assets/simulation/lift-pot.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><h4 id="sim-lift">Lift Pot</h4></figcaption>
+        </figure>
+        <figure class="demo">
+          <div class="video-frame">
+            <video controls playsinline preload="none" poster="assets/simulation/move-can-pot.webp"
+                   aria-labelledby="sim-move">
+              <source src="assets/simulation/move-can-pot.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><h4 id="sim-move">Move Can Pot</h4></figcaption>
+        </figure>
+        <figure class="demo">
+          <div class="video-frame">
+            <video controls playsinline preload="none" poster="assets/simulation/place-a2b-left.webp"
+                   aria-labelledby="sim-place">
+              <source src="assets/simulation/place-a2b-left.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><h4 id="sim-place">Place A2B Left</h4></figcaption>
+        </figure>
+        <figure class="demo">
+          <div class="video-frame">
+            <video controls playsinline preload="none" poster="assets/simulation/stack-blocks-three.webp"
+                   aria-labelledby="sim-stack">
+              <source src="assets/simulation/stack-blocks-three.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><h4 id="sim-stack">Stack Blocks Three</h4></figcaption>
+        </figure>
       </div>
     </section>
 

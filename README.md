@@ -19,6 +19,11 @@ Average success across six RoboTwin 2.0 tasks, with 50 matched trials per task a
 | π₀.₅ + PACE | 201 / 300 | 67.00% |
 | Full framework | 217 / 300 | 72.33% |
 
+The [three-block stacking case study](assets/simulation/stacking-case.mp4)
+shows PACE and event-driven scheduling from the same initial scene and
+policy checkpoint. The project page also includes a successful rollout for
+each of the six tasks from the scheduling diagnostic.
+
 ## Real-world demonstrations
 
 - [Parcel sorting](assets/videos/parcel-sorting.mp4)
